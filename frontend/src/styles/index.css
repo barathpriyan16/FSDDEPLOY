@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface: 255 255 255;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: 15 23 42;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.16), transparent 34rem),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 46%, #f8fafc 100%);
+  color: #0f172a;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark body,
+body.dark {
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.22), transparent 34rem),
+    linear-gradient(180deg, #020617 0%, #0f172a 52%, #020617 100%);
+  color: #f8fafc;
+}
+
+@layer components {
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.7);
+    background: rgb(255 255 255 / 0.72);
+    box-shadow: 0 24px 80px -40px rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(40px);
+  }
+
+  .dark .glass {
+    border-color: rgb(255 255 255 / 0.1);
+    background: rgb(2 6 23 / 0.58);
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus:ring-4 focus:ring-indigo-500/20;
+  }
+}
